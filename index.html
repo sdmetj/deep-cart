@@ -151,11 +151,13 @@ window.__qaErrors = [];
   .badge.spent{color:var(--dim);border-color:var(--line-soft)}
   .more{margin-left:auto;width:26px;height:26px;border-radius:8px;color:var(--faint);display:grid;place-items:center;font-size:16px;line-height:1;flex:none}
   .more:active{background:rgba(255,255,255,.05);color:var(--muted)}
-  .card h3{font-size:15.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;margin:10px 0 5px;padding-right:4px;color:var(--ink)}
+  .card h3{font-size:15.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;margin:10px 0 5px;padding-right:4px;color:var(--ink);
+    word-break:keep-all;overflow-wrap:anywhere}
   .amount{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
   .amount b{color:#eaf4fb;font-weight:600}
   .amount i{font-style:normal;color:var(--faint);margin-left:6px;font-size:11.5px}
   .memo{margin-top:8px;font-size:12.6px;line-height:1.55;color:var(--dim);
+    word-break:keep-all;overflow-wrap:anywhere;
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
   .depth{position:relative;height:5px;margin:14px 0 7px;border-radius:99px;
@@ -219,12 +221,12 @@ window.__qaErrors = [];
     box-shadow:0 -20px 60px -20px rgba(0,0,0,.9)}
   .sheet.open{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.86,.24,1),visibility 0s}
   .grab{width:36px;height:4px;border-radius:99px;background:rgba(148,186,204,.22);margin:0 auto 14px}
-  .sheet h2{font-size:17.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+  .sheet h2{font-size:17.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
   .sheet .eyebrow{font-size:11px;letter-spacing:.11em;color:rgba(143,216,210,.92);margin-bottom:7px;font-weight:600}
   .sheet .lead{font-size:13.2px;line-height:1.7;color:var(--dim);margin-top:8px}
   .sheet .close{position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:9px;color:var(--dim);display:grid;place-items:center;font-size:18px}
   .pick{margin:14px 0;padding:11px 13px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(6,20,34,.55)}
-  .pick p:first-child{font-size:13px;font-weight:600;line-height:1.45}
+  .pick p:first-child{font-size:13px;font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
   .pick p:last-child{font-size:12px;color:var(--dim);margin-top:4px;font-variant-numeric:tabular-nums}
 
   .field{margin-top:15px}

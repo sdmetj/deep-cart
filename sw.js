@@ -1,4 +1,4 @@
-const CACHE = 'deep-cart-v2';
+const CACHE = 'deep-cart-v3';
 const ASSETS = [
   './',
   './index.html',

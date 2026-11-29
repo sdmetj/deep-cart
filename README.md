@@ -1,4 +1,4 @@
-# 깊은 장바구니 (Deep Cart)
+# Deep Cart
 
 인생 룰북 ③ **2주 묵히기**를 그대로 굴리는 미니 웹앱. 사고 싶은 것이 올라오면 바로 결제하지 않고 깊은 물 아래로 내려보내, 14일 동안 가만히 둡니다. 마음이 식으면 **방어**로 넘겨 지킨 돈으로 쌓이고, 14일이 지나도 필요하면 그때 삽니다.
 
@@ -17,7 +17,7 @@
 
 - `index.html` — 앱 전체(HTML/CSS/JS 단일 파일, 외부 CDN 없음)
 - `manifest.json`, `icons/` — PWA 메타·아이콘(딥 오션 아트워크)
-- `sw.js` — 오프라인 캐시(화면은 네트워크 우선, 캐시 `deep-cart-v1`)
+- `sw.js` — 오프라인 캐시(화면은 네트워크 우선, 캐시 `deep-cart-v3`)
 - 데이터는 브라우저 `localStorage`에만 저장 (`deepcart.v1`)
   - `{ app, version, updatedAt, seeded, items: [{ id, name, amount, amountText, memo, period, startsAt, status, extensions[], createdAt, closedAt, urgent }] }`
   - `status`: `holding` | `saved` | `bought`

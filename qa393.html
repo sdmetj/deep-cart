@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA · Deep Cart 393×852</title>
+<style>
+  html,body{margin:0;padding:0;background:#050e18;height:100%}
+  body{overflow:hidden}
+  #frame{position:fixed;left:0;top:0;width:393px;height:852px;border:0;display:block;background:#07131f}
+  #meta{position:fixed;left:414px;top:10px;margin:0;color:#bfd3e6;
+    font:12px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif;white-space:pre-wrap;max-width:640px}
+</style>
+</head>
+<body>
+<iframe id="frame" src="./index.html" width="393" height="852" title="Deep Cart 393"></iframe>
+<pre id="meta">loading…</pre>
+<script>
+  var f = document.getElementById('frame');
+  var meta = document.getElementById('meta');
+
+  function probe(){
+    try {
+      var w = f.contentWindow, d = w.document;
+      var errs = (w.__qaErrors || []).slice();
+      var q = function(sel){ var e = d.querySelector(sel); return e ? e.textContent.trim() : '(없음)'; };
+      meta.textContent = [
+        'title: ' + d.title,
+        'h1: ' + q('.brand-txt h1'),
+        'sub: ' + q('.brand-txt p'),
+        'manifest: (fetch 아래)',
+        'scrollWidth: ' + d.documentElement.scrollWidth + ' / clientWidth: ' + d.documentElement.clientWidth,
+        'cards: ' + d.querySelectorAll('.card').length,
+        'errors(' + errs.length + '): ' + (errs.length ? '\n  ' + errs.join('\n  ') : 'none')
+      ].join('\n');
+    } catch (e) {
+      meta.textContent = 'probe error: ' + e;
+    }
+  }
+
+  f.addEventListener('load', function(){
+    setTimeout(probe, 1400);
+    fetch('manifest.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
+      meta.textContent += '\nmanifest: ' + m.name + ' / ' + m.short_name + ' / icons ' + m.icons.length;
+    }).catch(function(e){ meta.textContent += '\nmanifest: fetch 실패 ' + e; });
+  });
+
+  window.probe = probe;
+</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 art/
 _qa.py
+_qa_live.py
 _libs.py
 preview*.png

@@ -17,7 +17,7 @@
 
 - `index.html` — 앱 전체(HTML/CSS/JS 단일 파일, 외부 CDN 없음)
 - `manifest.json`, `icons/` — PWA 메타·아이콘(딥 오션 아트워크)
-- `sw.js` — 오프라인 캐시(화면은 네트워크 우선, 캐시 `deep-cart-v3`)
+- `sw.js` — 오프라인 캐시(화면은 네트워크 우선, 캐시 `deep-cart-v4`)
 - 데이터는 브라우저 `localStorage`에만 저장 (`deepcart.v1`)
   - `{ app, version, updatedAt, seeded, items: [{ id, name, amount, amountText, memo, period, startsAt, status, extensions[], createdAt, closedAt, urgent }] }`
   - `status`: `holding` | `saved` | `bought`

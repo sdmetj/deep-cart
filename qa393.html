@@ -18,28 +18,39 @@
 <script>
   var f = document.getElementById('frame');
   var meta = document.getElementById('meta');
+  var full = /(^|[?&])h=full(&|$)/.test(location.search);
 
   function probe(){
     try {
       var w = f.contentWindow, d = w.document;
       var errs = (w.__qaErrors || []).slice();
       var q = function(sel){ var e = d.querySelector(sel); return e ? e.textContent.trim() : '(없음)'; };
-      meta.textContent = [
+      var lines = [
         'title: ' + d.title,
         'h1: ' + q('.brand-txt h1'),
         'sub: ' + q('.brand-txt p'),
-        'manifest: (fetch 아래)',
-        'scrollWidth: ' + d.documentElement.scrollWidth + ' / clientWidth: ' + d.documentElement.clientWidth,
+        'clientWidth: ' + d.documentElement.clientWidth + ' / scrollWidth: ' + d.documentElement.scrollWidth,
+        'frame: ' + f.getBoundingClientRect().width + '×' + f.getBoundingClientRect().height,
+        'contentHeight: ' + d.documentElement.scrollHeight,
         'cards: ' + d.querySelectorAll('.card').length,
         'errors(' + errs.length + '): ' + (errs.length ? '\n  ' + errs.join('\n  ') : 'none')
-      ].join('\n');
+      ];
+      meta.textContent = lines.join('\n');
     } catch (e) {
       meta.textContent = 'probe error: ' + e;
     }
   }
 
   f.addEventListener('load', function(){
-    setTimeout(probe, 1400);
+    try { f.contentDocument.documentElement.style.scrollbarWidth = 'none'; } catch (e) {}
+    setTimeout(function(){
+      if (full) {
+        var h = f.contentDocument.documentElement.scrollHeight + 76;
+        f.style.height = h + 'px';
+        f.height = h;
+      }
+      probe();
+    }, 1400);
     fetch('manifest.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(m){
       meta.textContent += '\nmanifest: ' + m.name + ' / ' + m.short_name + ' / icons ' + m.icons.length;
     }).catch(function(e){ meta.textContent += '\nmanifest: fetch 실패 ' + e; });
